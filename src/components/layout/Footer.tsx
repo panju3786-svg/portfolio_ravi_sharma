@@ -1,10 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/site-config";
+import { servicesData } from "@/content/services";
 import { Locale, TranslationDictionary } from "@/i18n/types";
-import { LanguageSwitcher } from "./LanguageSwitcher";
-import { Phone, MessageCircle, MapPin, Building2, Heart } from "lucide-react";
+import { ShareButton } from "./ShareButton";
 import { KolamDivider } from "../ui/KolamDivider";
+import {
+  Phone,
+  MessageCircle,
+  MapPin,
+  Building2,
+  ArrowUpRight,
+} from "lucide-react";
 
 interface FooterProps {
   locale: Locale;
@@ -14,159 +21,180 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ locale, dict }) => {
   const currentYear = 2026;
 
+  const quickLinks = [
+    { href: `/${locale}`, label: dict.nav.home },
+    { href: `/${locale}/services`, label: dict.nav.services },
+    { href: `/${locale}/about`, label: dict.nav.about },
+    { href: `/${locale}/gallery`, label: dict.nav.gallery },
+    { href: `/${locale}/community`, label: dict.nav.community },
+    { href: `/${locale}/contact`, label: dict.nav.contact },
+  ];
+
   return (
-    <footer className="bg-[#521F26] text-[#FAF6ED] pt-14 pb-8 border-t-4 border-[#B89145]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Col 1: Priest & Temple */}
-          <div className="space-y-4">
+    <footer className="relative mt-8 bg-primary-dark text-background">
+      {/* Curved temple-inspired top edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none -mt-8 overflow-hidden leading-none text-primary-dark"
+      >
+        <svg
+          viewBox="0 0 1440 48"
+          preserveAspectRatio="none"
+          className="h-7 w-full fill-current sm:h-10"
+        >
+          <path d="M0,48 C360,0 1080,0 1440,48 L1440,48 L0,48 Z" />
+        </svg>
+      </div>
+      <div className="container-page py-12 sm:py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {/* Priest & temple */}
+          <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#702C35] flex items-center justify-center text-[#D4AF37] border border-[#B89145] font-serif font-bold text-lg">
-                🕉️
-              </div>
-              <div>
-                <h3 className="font-serif text-xl font-bold text-[#FAF6ED]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-accent/60 bg-primary text-lg text-gold-light">
+                <span aria-hidden="true" className="font-serif leading-none">
+                  ॐ
+                </span>
+              </span>
+              <div className="min-w-0">
+                <p className="font-serif text-lg font-bold leading-tight">
                   {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
-                </h3>
-                <p className="text-xs text-[#D4AF37] font-medium">
+                </p>
+                <p className="text-xs font-medium text-gold-light">
                   {locale === "ta" ? siteConfig.title.ta : siteConfig.title.en}
                 </p>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#EFE3CF]/80 leading-relaxed">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-background/75">
               {dict.footer.about}
             </p>
 
-            <div className="pt-1">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#702C35] text-xs text-[#D4AF37] border border-[#B89145]/40 font-medium">
-                <span>{locale === "ta" ? siteConfig.community.rotaryClub.ta : siteConfig.community.rotaryClub.en}</span>
-              </span>
-            </div>
+            <p className="mt-4 inline-flex rounded-full border border-accent/30 bg-white/5 px-3 py-1 text-[11px] font-medium text-gold-light">
+              {locale === "ta"
+                ? siteConfig.community.rotaryClub.ta
+                : siteConfig.community.rotaryClub.en}
+            </p>
           </div>
 
-          {/* Col 2: Quick Links */}
-          <div className="space-y-4">
-            <h4 className="font-serif text-lg font-bold text-[#D4AF37] border-b border-[#B89145]/30 pb-2">
+          {/* Quick links */}
+          <nav aria-label={dict.footer.quickLinks}>
+            <h2 className="font-serif text-base font-bold text-gold-light">
               {dict.footer.quickLinks}
-            </h4>
-            <ul className="space-y-2 text-sm text-[#EFE3CF]/90">
-              <li>
-                <Link
-                  href={`/${locale}`}
-                  className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
-                >
-                  <span className="text-[#B89145]">›</span> {dict.nav.home}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/about`}
-                  className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
-                >
-                  <span className="text-[#B89145]">›</span> {dict.nav.about}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/services`}
-                  className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
-                >
-                  <span className="text-[#B89145]">›</span> {dict.nav.services}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/community`}
-                  className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
-                >
-                  <span className="text-[#B89145]">›</span> {dict.nav.community}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/gallery`}
-                  className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
-                >
-                  <span className="text-[#B89145]">›</span> {dict.nav.gallery}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/contact`}
-                  className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
-                >
-                  <span className="text-[#B89145]">›</span> {dict.nav.contact}
-                </Link>
-              </li>
+            </h2>
+            <ul className="mt-4 space-y-1">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex min-h-9 items-center gap-1.5 text-sm text-background/80 transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
+                  >
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 text-accent"
+                      aria-hidden="true"
+                    />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Col 3: Verified Services */}
-          <div className="space-y-4">
-            <h4 className="font-serif text-lg font-bold text-[#D4AF37] border-b border-[#B89145]/30 pb-2">
+          {/* Services */}
+          <div>
+            <h2 className="font-serif text-base font-bold text-gold-light">
               {dict.footer.services}
-            </h4>
-            <ul className="space-y-2 text-sm text-[#EFE3CF]/85">
-              <li>{locale === "ta" ? "திருக்கோவில் கும்பாபிஷேகம்" : "Temple Kumbabishekam"}</li>
-              <li>{locale === "ta" ? "இல்ல கிரகப்பிரவேசம்" : "Housewarming (Grihapravesam)"}</li>
-              <li>{locale === "ta" ? "கணபதி & நவகிரக ஹோமங்கள்" : "Ganapathi & Navagraha Homams"}</li>
-              <li>{locale === "ta" ? "மகா ருத்ராபிஷேகம் & பூஜைகள்" : "Maha Rudrabhishekam & Poojas"}</li>
-              <li>{locale === "ta" ? "சுபமுகூர்த்த திருமணச் சடங்குகள்" : "Marriage Vedic Ceremonies"}</li>
-              <li>{locale === "ta" ? "சதாபிஷேகம் & சஷ்டியப்தபூர்த்தி" : "Sathabhishekam & Milestones"}</li>
+            </h2>
+            <ul className="mt-4 space-y-2 text-sm text-background/75">
+              {servicesData.slice(0, 6).map((service) => (
+                <li key={service.id} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+                  />
+                  <Link
+                    href={`/${locale}/services`}
+                    className="transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
+                  >
+                    {service.title[locale]}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Col 4: Contact & Temple Details */}
-          <div className="space-y-4">
-            <h4 className="font-serif text-lg font-bold text-[#D4AF37] border-b border-[#B89145]/30 pb-2">
+          {/* Contact */}
+          <div>
+            <h2 className="font-serif text-base font-bold text-gold-light">
               {dict.footer.contactInfo}
-            </h4>
-            <div className="space-y-3 text-xs sm:text-sm text-[#EFE3CF]/90">
-              <div className="flex items-start gap-2.5">
-                <Building2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-                <span>{locale === "ta" ? siteConfig.temple.address.ta : siteConfig.temple.address.en}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <span>{locale === "ta" ? siteConfig.location.ta : siteConfig.location.en}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm text-background/80">
+              <li className="flex items-start gap-2.5">
+                <Building2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <span>
+                  {locale === "ta"
+                    ? siteConfig.temple.address.ta
+                    : siteConfig.temple.address.en}
+                </span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MapPin
+                  className="h-4 w-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <span>
+                  {locale === "ta" ? siteConfig.location.ta : siteConfig.location.en}
+                </span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone
+                  className="h-4 w-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
                 <a
                   href={siteConfig.contact.phoneLink}
-                  className="hover:text-[#D4AF37] font-semibold transition-colors"
+                  className="inline-flex min-h-9 items-center font-semibold transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
                 >
                   {siteConfig.contact.phoneFormatted}
                 </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+              </li>
+              <li className="pt-1">
                 <a
                   href={siteConfig.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#25D366] font-semibold transition-colors"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-whatsapp-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
                 >
-                  WhatsApp: {siteConfig.contact.phoneFormatted}
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>WhatsApp · {siteConfig.contact.phoneFormatted}</span>
                 </a>
-              </div>
-            </div>
+              </li>
+            </ul>
 
-            <div className="pt-2">
-              <LanguageSwitcher currentLocale={locale} />
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <ShareButton
+                label={dict.footer.share}
+                copiedLabel={dict.footer.shareCopied}
+                ariaLabel={dict.footer.shareAria}
+              />
             </div>
           </div>
         </div>
 
-        <KolamDivider light={true} className="my-8" />
+        <KolamDivider light className="my-8" />
 
-        {/* Bottom Credits & Authenticity Notice */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#EFE3CF]/70 text-center sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-background/65 sm:flex-row sm:text-left">
           <p>
-            © {currentYear} {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en} — {locale === "ta" ? siteConfig.temple.ta : siteConfig.temple.en}. {dict.footer.rightsReserved}.
+            © {currentYear}{" "}
+            {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
+            {" · "}
+            {locale === "ta" ? siteConfig.temple.ta : siteConfig.temple.en}
+            {". "}
+            {dict.footer.rightsReserved}.
           </p>
-          <p className="text-[11px] text-[#D4AF37]/80">
+          <p className="text-[11px] text-gold-light/70">
             {dict.footer.noteOnPhotos}
           </p>
         </div>

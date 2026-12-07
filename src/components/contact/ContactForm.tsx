@@ -3,14 +3,20 @@
 import React, { useState } from "react";
 import { Locale, TranslationDictionary } from "@/i18n/types";
 import { servicesData } from "@/content/services";
-import { ContactFormData, buildContactFormMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
-import { Button } from "../ui/Button";
-import { MessageCircle, CheckCircle2, Copy, ExternalLink, Calendar, MapPin, User, Phone, Sparkles } from "lucide-react";
+import {
+  ContactFormData,
+  buildContactFormMessage,
+  buildWhatsAppUrl,
+} from "@/lib/whatsapp";
+import { MessageCircle, CheckCircle2, Copy } from "lucide-react";
 
 interface ContactFormProps {
   locale: Locale;
   dict: TranslationDictionary;
 }
+
+const inputBase =
+  "w-full rounded-xl border bg-background/60 px-4 py-3 text-base text-text placeholder:text-muted/70 transition-colors duration-200 focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/25";
 
 export const ContactForm: React.FC<ContactFormProps> = ({ locale, dict }) => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -18,13 +24,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ locale, dict }) => {
     phone: "",
     preferredLang: locale === "ta" ? "தமிழ்" : "English",
     ceremonyType: "",
-    preferredDate: "",
-    location: "",
     details: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -49,211 +52,213 @@ export const ContactForm: React.FC<ContactFormProps> = ({ locale, dict }) => {
     e.preventDefault();
     if (!validate()) return;
 
-    setIsSubmitting(true);
     const msg = buildContactFormMessage(formData, locale);
     setSubmittedMessage(msg);
 
-    const waUrl = buildWhatsAppUrl(msg);
-
-    // Open WhatsApp in new tab
     if (typeof window !== "undefined") {
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     }
-
-    setIsSubmitting(false);
   };
 
   const copyToClipboard = () => {
-    if (submittedMessage) {
-      navigator.clipboard.writeText(submittedMessage);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    }
+    if (!submittedMessage) return;
+    navigator.clipboard.writeText(submittedMessage);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
   };
 
+  const update = (patch: Partial<ContactFormData>) =>
+    setFormData((current) => ({ ...current, ...patch }));
+
   return (
-    <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border-2 border-[#B89145]/40 shadow-xl relative overflow-hidden">
-      {/* Decorative top accent */}
-      <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#702C35] via-[#B89145] to-[#702C35]" />
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-soft sm:p-7">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-primary via-accent to-primary"
+      />
 
       <div className="mb-6">
-        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#702C35] flex items-center gap-2">
-          <span>{dict.contactSection.formTitle}</span>
+        <h3 className="font-serif text-xl font-bold text-primary sm:text-2xl">
+          {dict.contactSection.formTitle}
         </h3>
-        <p className="text-xs sm:text-sm text-[#786B5C] mt-1">
+        <p className="mt-1 text-sm text-muted">
           {dict.contactSection.formSubtitle}
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {/* Name Field */}
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Name */}
           <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#342720] mb-1.5 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-[#B89145]" />
-              <span>{dict.contactSection.fields.name} *</span>
-            </label>
-            <input
-              type="text"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder={dict.contactSection.fields.namePlaceholder}
-              className={`w-full px-4 py-2.5 rounded-lg border text-sm sm:text-base bg-[#FAF6ED]/30 text-[#342720] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#702C35] transition-all ${
-                errors.name ? "border-red-500 ring-1 ring-red-500" : "border-[#B89145]/40"
-              }`}
-            />
-            {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
-          </div>
-
-          {/* Phone Field */}
-          <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#342720] mb-1.5 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#B89145]" />
-              <span>{dict.contactSection.fields.phone} *</span>
-            </label>
-            <input
-              type="tel"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              placeholder={dict.contactSection.fields.phonePlaceholder}
-              className={`w-full px-4 py-2.5 rounded-lg border text-sm sm:text-base bg-[#FAF6ED]/30 text-[#342720] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#702C35] transition-all ${
-                errors.phone ? "border-red-500 ring-1 ring-red-500" : "border-[#B89145]/40"
-              }`}
-            />
-            {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {/* Ceremony Type */}
-          <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#342720] mb-1.5 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#B89145]" />
-              <span>{dict.contactSection.fields.ceremonyType} *</span>
-            </label>
-            <select
-              value={formData.ceremonyType}
-              onChange={(e) => setFormData({ ...formData, ceremonyType: e.target.value })}
-              className={`w-full px-4 py-2.5 rounded-lg border text-sm sm:text-base bg-[#FAF6ED]/30 text-[#342720] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#702C35] transition-all ${
-                errors.ceremonyType ? "border-red-500 ring-1 ring-red-500" : "border-[#B89145]/40"
-              }`}
+            <label
+              htmlFor="enquiry-name"
+              className="mb-1.5 block text-sm font-semibold text-text"
             >
-              <option value="">{dict.contactSection.fields.selectCeremony}</option>
-              {servicesData.map((s) => (
-                <option key={s.id} value={s.title[locale]}>
-                  {s.title[locale]}
-                </option>
-              ))}
-              <option value={locale === "ta" ? "பிற சிறப்புச் சடங்குகள்" : "Other Custom Ritual"}>
-                {locale === "ta" ? "பிற சிறப்புச் சடங்குகள் / ஆலோசனை" : "Other Special Ceremony / Consultation"}
-              </option>
-            </select>
-            {errors.ceremonyType && (
-              <p className="text-xs text-red-600 mt-1">{errors.ceremonyType}</p>
+              {dict.contactSection.fields.name} <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="enquiry-name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              value={formData.name}
+              onChange={(e) => update({ name: e.target.value })}
+              placeholder={dict.contactSection.fields.namePlaceholder}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "enquiry-name-error" : undefined}
+              className={`${inputBase} ${
+                errors.name ? "border-red-600" : "border-border"
+              }`}
+            />
+            {errors.name && (
+              <p id="enquiry-name-error" className="mt-1 text-xs text-red-700">
+                {errors.name}
+              </p>
             )}
           </div>
 
-          {/* Preferred Language */}
+          {/* Phone */}
           <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#342720] mb-1.5">
-              {dict.contactSection.fields.preferredLang}
-            </label>
-            <select
-              value={formData.preferredLang}
-              onChange={(e) => setFormData({ ...formData, preferredLang: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-lg border border-[#B89145]/40 text-sm sm:text-base bg-[#FAF6ED]/30 text-[#342720] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#702C35] transition-all"
+            <label
+              htmlFor="enquiry-phone"
+              className="mb-1.5 block text-sm font-semibold text-text"
             >
-              <option value="தமிழ்">தமிழ் (Tamil)</option>
-              <option value="English">English</option>
-            </select>
+              {dict.contactSection.fields.phone} <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="enquiry-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              value={formData.phone}
+              onChange={(e) => update({ phone: e.target.value })}
+              placeholder={dict.contactSection.fields.phonePlaceholder}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "enquiry-phone-error" : undefined}
+              className={`${inputBase} ${
+                errors.phone ? "border-red-600" : "border-border"
+              }`}
+            />
+            {errors.phone && (
+              <p id="enquiry-phone-error" className="mt-1 text-xs text-red-700">
+                {errors.phone}
+              </p>
+            )}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {/* Preferred Date */}
-          <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#342720] mb-1.5 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#B89145]" />
-              <span>{dict.contactSection.fields.preferredDate}</span>
-            </label>
-            <input
-              type="text"
-              value={formData.preferredDate}
-              onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-              placeholder={locale === "ta" ? "எ.கா. அடுத்த மாதம் / சுப முகூர்த்த நாள்" : "e.g. Next month or preferred date"}
-              className="w-full px-4 py-2.5 rounded-lg border border-[#B89145]/40 text-sm sm:text-base bg-[#FAF6ED]/30 text-[#342720] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#702C35] transition-all"
-            />
-          </div>
-
-          {/* Location */}
-          <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#342720] mb-1.5 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#B89145]" />
-              <span>{dict.contactSection.fields.location}</span>
-            </label>
-            <input
-              type="text"
-              value={formData.location}
-              onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-              placeholder={dict.contactSection.fields.locationPlaceholder}
-              className="w-full px-4 py-2.5 rounded-lg border border-[#B89145]/40 text-sm sm:text-base bg-[#FAF6ED]/30 text-[#342720] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#702C35] transition-all"
-            />
-          </div>
-        </div>
-
-        {/* Additional Details */}
+        {/* Service */}
         <div>
-          <label className="block text-xs sm:text-sm font-semibold text-[#342720] mb-1.5">
-            {dict.contactSection.fields.details}
+          <label
+            htmlFor="enquiry-service"
+            className="mb-1.5 block text-sm font-semibold text-text"
+          >
+            {dict.contactSection.fields.ceremonyType}{" "}
+            <span aria-hidden="true">*</span>
+          </label>
+          <select
+            id="enquiry-service"
+            name="service"
+            required
+            value={formData.ceremonyType}
+            onChange={(e) => update({ ceremonyType: e.target.value })}
+            aria-invalid={Boolean(errors.ceremonyType)}
+            aria-describedby={
+              errors.ceremonyType ? "enquiry-service-error" : undefined
+            }
+            className={`${inputBase} ${
+              errors.ceremonyType ? "border-red-600" : "border-border"
+            }`}
+          >
+            <option value="">{dict.contactSection.fields.selectCeremony}</option>
+            {servicesData.map((service) => (
+              <option key={service.id} value={service.title[locale]}>
+                {service.title[locale]}
+              </option>
+            ))}
+            <option
+              value={
+                locale === "ta"
+                  ? "பிற சிறப்புச் சடங்குகள்"
+                  : "Other custom ceremony"
+              }
+            >
+              {locale === "ta"
+                ? "பிற சிறப்புச் சடங்குகள் / ஆலோசனை"
+                : "Other special ceremony / consultation"}
+            </option>
+          </select>
+          {errors.ceremonyType && (
+            <p id="enquiry-service-error" className="mt-1 text-xs text-red-700">
+              {errors.ceremonyType}
+            </p>
+          )}
+        </div>
+
+        {/* Message */}
+        <div>
+          <label
+            htmlFor="enquiry-message"
+            className="mb-1.5 block text-sm font-semibold text-text"
+          >
+            {dict.contactSection.fields.message}
           </label>
           <textarea
+            id="enquiry-message"
+            name="message"
             rows={3}
             value={formData.details}
-            onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-            placeholder={dict.contactSection.fields.detailsPlaceholder}
-            className="w-full px-4 py-2.5 rounded-lg border border-[#B89145]/40 text-sm sm:text-base bg-[#FAF6ED]/30 text-[#342720] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#702C35] transition-all resize-y"
+            onChange={(e) => update({ details: e.target.value })}
+            placeholder={dict.contactSection.fields.messagePlaceholder}
+            className={`${inputBase} resize-y border-border`}
           />
         </div>
 
-        {/* Notice */}
-        <div className="p-3 bg-[#EFE3CF]/60 rounded-lg border border-[#B89145]/30 text-xs text-[#786B5C] leading-relaxed">
+        <p className="rounded-xl border border-border bg-background/70 p-3 text-xs leading-relaxed text-muted">
           {dict.contactSection.notice}
-        </div>
+        </p>
 
-        {/* Submit Button */}
-        <div>
-          <Button
-            type="submit"
-            variant="whatsapp"
-            size="lg"
-            className="w-full py-3.5 flex items-center justify-center gap-2 text-white font-bold"
-            disabled={isSubmitting}
-            icon={<MessageCircle className="w-5 h-5" />}
-          >
-            {isSubmitting
-              ? dict.contactSection.fields.submittingBtn
-              : dict.contactSection.fields.submitBtn}
-          </Button>
-        </div>
+        <button
+          type="submit"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-whatsapp-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          {dict.contactSection.fields.submitBtn}
+        </button>
       </form>
 
-      {/* Backup message display when generated */}
       {submittedMessage && (
-        <div className="mt-6 pt-6 border-t border-[#B89145]/30 bg-[#FAF6ED] p-4 rounded-xl">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#702C35] flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-green-600" />
-              <span>{locale === "ta" ? "வாட்ஸ்அப் செய்தி நகல்:" : "Prepared WhatsApp Message:"}</span>
+        <div className="mt-6 rounded-xl border border-border bg-background p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="flex items-center gap-1.5 text-xs font-bold text-primary">
+              <CheckCircle2 className="h-4 w-4 text-whatsapp" aria-hidden="true" />
+              <span>
+                {locale === "ta"
+                  ? "வாட்ஸ்அப் செய்தி நகல்:"
+                  : "Prepared WhatsApp message:"}
+              </span>
             </span>
             <button
+              type="button"
               onClick={copyToClipboard}
-              className="text-xs flex items-center gap-1 text-[#702C35] hover:text-[#521F26] font-semibold px-2 py-1 bg-white rounded border border-[#B89145]/40"
+              className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border bg-surface px-2.5 text-xs font-semibold text-primary transition-colors hover:bg-surface-muted"
             >
-              <Copy className="w-3 h-3" />
-              <span>{copied ? (locale === "ta" ? "நகலெடுக்கப்பட்டது!" : "Copied!") : (locale === "ta" ? "நகலெடு" : "Copy")}</span>
+              <Copy className="h-3 w-3" aria-hidden="true" />
+              <span>
+                {copied
+                  ? locale === "ta"
+                    ? "நகலெடுக்கப்பட்டது!"
+                    : "Copied!"
+                  : locale === "ta"
+                    ? "நகலெடு"
+                    : "Copy"}
+              </span>
             </button>
           </div>
-          <pre className="text-xs text-[#342720] whitespace-pre-wrap font-sans bg-white p-3 rounded border border-[#B89145]/20 max-h-36 overflow-y-auto">
+          <pre className="max-h-36 overflow-y-auto whitespace-pre-wrap rounded-lg border border-border/70 bg-surface p-3 font-sans text-xs text-text">
             {submittedMessage}
           </pre>
         </div>

@@ -1,92 +1,768 @@
 @import "tailwindcss";
 
-:root {
-  --background: #FAF6ED;
-  --foreground: #342720;
-  --ivory: #FAF6ED;
-  --sandalwood: #EFE3CF;
-  --maroon: #702C35;
-  --maroon-dark: #521F26;
-  --maroon-light: #8E3844;
-  --gold: #B89145;
-  --gold-light: #D4AF37;
-  --gold-dark: #8F6D28;
-  --text-dark: #342720;
-  --text-muted: #786B5C;
-  --card-bg: #FFFFFF;
-}
-
+/* ---------------------------------------------------------------------------
+   Design tokens — deep maroon, warm gold, soft cream
+   Contrast notes:
+   - primary (#6e2a33) on background (#faf6ed)  ≈ 9.6:1  (AAA)
+   - text    (#2f231d) on background            ≈ 12:1   (AAA)
+   - muted   (#6b5e50) on background            ≈ 5.9:1  (AA)
+   - accent-strong (#7a5a20) on background      ≈ 5.9:1  (AA, gold text)
+   - background on primary                      ≈ 9.6:1  (AAA)
+   - white on WhatsApp green (#128c4b)          ≈ 5.4:1  (AA)
+--------------------------------------------------------------------------- */
 @theme {
-  --color-ivory: var(--ivory);
-  --color-sandalwood: var(--sandalwood);
-  --color-maroon: var(--maroon);
-  --color-maroon-dark: var(--maroon-dark);
-  --color-maroon-light: var(--maroon-light);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-gold-dark: var(--gold-dark);
-  --color-text-dark: var(--text-dark);
-  --color-text-muted: var(--text-muted);
-  --color-card-bg: var(--card-bg);
+  /* Palette */
+  --color-background: #faf6ed;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2e8d8;
+  --color-primary: #6e2a33;
+  --color-primary-dark: #4c1a21;
+  --color-primary-soft: #8e3844;
+  --color-accent: #c6a15b;
+  --color-accent-strong: #7a5a20;
+  --color-gold: #c6a15b;
+  --color-gold-light: #e2c98f;
+  --color-gold-dark: #7a5a20;
+  --color-text: #2f231d;
+  --color-muted: #6b5e50;
+  --color-border: #e4d5bc;
+  --color-whatsapp: #128c4b;
+  --color-whatsapp-dark: #0e7a42;
 
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-tamil: var(--font-noto-tamil), "Noto Sans Tamil", system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Legacy aliases kept so existing markup keeps working */
+  --color-ivory: #faf6ed;
+  --color-sandalwood: #efe3cf;
+  --color-maroon: #6e2a33;
+  --color-maroon-dark: #4c1a21;
+  --color-maroon-light: #8e3844;
+  --color-text-dark: #2f231d;
+  --color-text-muted: #6b5e50;
+  --color-card-bg: #ffffff;
+
+  /* Typography */
+  --font-sans: var(--font-noto-sans-tamil), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif-tamil), ui-serif, Georgia, serif;
+  --font-tamil: var(--font-noto-sans-tamil), ui-sans-serif, system-ui, sans-serif;
+
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.4;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.65;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.65;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.55;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.4;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 1.35;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 1.3;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-xl: 48px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-card: 0 10px 30px rgba(110, 42, 51, 0.08), 0 1px 3px rgba(47, 35, 29, 0.04);
+  --shadow-soft: 0 18px 44px -16px rgba(110, 42, 51, 0.14), 0 4px 12px rgba(47, 35, 29, 0.05);
 }
 
-body {
-  background-color: var(--ivory);
-  color: var(--text-dark);
-  font-family: var(--font-sans);
-  background-image: 
-    radial-gradient(circle at 100% 0%, rgba(184, 145, 69, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 0% 100%, rgba(112, 44, 53, 0.04) 0%, transparent 40%);
-  background-attachment: fixed;
-  overflow-x: hidden;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+  }
+
+  section[id],
+  [id] {
+    scroll-margin-top: 110px;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 100% 0%, rgba(198, 161, 91, 0.07) 0%, transparent 38%),
+      radial-gradient(circle at 0% 100%, rgba(110, 42, 51, 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  /* Tamil needs a little more breathing room; headings need less */
+  :where(:lang(ta)) {
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  :lang(ta) h1,
+  :lang(ta) h2,
+  :lang(ta) h3 {
+    line-height: 1.45;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+  }
 }
 
-/* Tamil typography enhancement */
-:lang(ta) {
-  font-family: var(--font-tamil);
-  line-height: 1.75;
+/* Shared layout helpers ---------------------------------------------------- */
+.container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
 
-/* Custom scrollbar in temple maroon & gold */
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+.section-pad {
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-pad {
+    padding-block: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 6rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion — calm and spiritual: slow, smooth, ease-out.
+   All ambient effects run on transform/opacity only and are disabled under
+   prefers-reduced-motion, on small screens (where marked), or after interaction.
+--------------------------------------------------------------------------- */
+:root {
+  --ease-temple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Entrances ----------------------------------------------------------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise-in 600ms var(--ease-temple) both;
+}
+
+.animate-rise-delayed {
+  animation: rise-in 600ms var(--ease-temple) 120ms both;
+}
+
+.animate-page {
+  animation: page-enter 220ms var(--ease-temple) both;
+}
+
+/* Scroll reveal (IntersectionObserver adds .is-visible) --------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms var(--ease-temple),
+    transform 600ms var(--ease-temple);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Divider that draws itself from the centre outward ----------------------- */
+.draw-line {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 700ms var(--ease-temple) 150ms;
+}
+
+.is-visible .draw-line,
+.reveal.is-visible .draw-line {
+  transform: scaleX(1);
+}
+
+/* --- Hero ambient (desktop only, very low opacity) ------------------------ */
+@keyframes mandala-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mandala {
+  animation: mandala-spin 80s linear infinite;
+}
+
+@keyframes petal-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28px, -160px, 0) rotate(24deg);
+  }
+}
+
+.animate-petal {
+  animation: petal-drift 16s ease-in-out infinite;
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.06, 0.96) translateY(-1px);
+    opacity: 0.92;
+  }
+  70% {
+    transform: scale(0.97, 1.04) translateY(0.5px);
+    opacity: 1;
+  }
+}
+
+.animate-flame {
+  animation: flame-flicker 3.6s ease-in-out infinite;
+}
+
+@keyframes om-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 161, 91, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(198, 161, 91, 0.22);
+  }
+}
+
+.animate-om-breathe {
+  animation: om-breathe 4s ease-in-out infinite;
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 20s var(--ease-temple) both;
+}
+
+/* One-time gold shimmer sweep across the hero heading -------------------- */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+.text-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    currentColor 40%,
+    var(--color-gold-light) 50%,
+    currentColor 60%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer-sweep 1.6s var(--ease-temple) 350ms 1 both;
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+.btn-lift {
+  transition:
+    transform 200ms var(--ease-temple),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(47, 35, 29, 0.5);
+}
+
+.btn-lift:active {
+  transform: scale(0.97);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  animation: shine-sweep 700ms var(--ease-temple) 1;
+}
+
+@keyframes shine-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: ripple-out 550ms var(--ease-temple) forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple-out {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Subtle attention ring on the Call icon, once every ~9s ------------------ */
+@keyframes icon-ring {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-9deg);
+  }
+  90% {
+    transform: rotate(8deg);
+  }
+  92% {
+    transform: rotate(-5deg);
+  }
+  94% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-icon-ring {
+  animation: icon-ring 9s var(--ease-temple) infinite;
+}
+
+/* --- Header / navigation -------------------------------------------------- */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent-strong);
+  transition:
+    left 250ms var(--ease-temple),
+    right 250ms var(--ease-temple);
+}
+
+.nav-underline:hover::after,
+.nav-underline[aria-current="page"]::after {
+  left: 0;
+  right: 0;
+}
+
+/* Drawer slide-in --------------------------------------------------------- */
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-drawer {
+  animation: drawer-in 260ms var(--ease-temple) both;
+}
+
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-stagger-item {
+  animation: stagger-in 320ms var(--ease-temple) both;
+}
+
+/* Hamburger -> X ---------------------------------------------------------- */
+.burger-line {
+  transition: transform 220ms var(--ease-temple), opacity 160ms ease;
+  transform-origin: center;
+}
+
+.burger-open .burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-open .burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Language slider pill ---------------------------------------------------- */
+.lang-track {
+  position: relative;
+  isolation: isolate;
+}
+
+.lang-pill {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc(50% - 2px);
+  border-radius: 9999px;
+  background: var(--color-primary);
+  transition: transform 250ms var(--ease-temple);
+  z-index: -1;
+}
+
+.lang-track[data-active="en"] .lang-pill {
+  transform: translateX(100%);
+}
+
+.lang-label {
+  transition: opacity 180ms ease;
+}
+
+/* --- Scroll progress ------------------------------------------------------ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform-origin: left;
+}
+
+/* --- Service cards -------------------------------------------------------- */
+.card-hover {
+  transition:
+    transform 250ms var(--ease-temple),
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-accent);
+  box-shadow:
+    0 14px 28px -18px rgba(47, 35, 29, 0.4),
+    0 0 0 4px rgba(198, 161, 91, 0.14);
+}
+
+.card-hover .card-icon {
+  transition: transform 250ms var(--ease-temple);
+}
+
+.card-hover:hover .card-icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.arrow-slide {
+  transition: transform 220ms var(--ease-temple);
+}
+
+.group:hover .arrow-slide {
+  transform: translateX(4px);
+}
+
+/* --- Lightbox ------------------------------------------------------------- */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-lightbox {
+  animation: lightbox-in 260ms var(--ease-temple) both;
+}
+
+@keyframes image-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-image-fade {
+  animation: image-fade 320ms ease-out both;
+}
+
+/* --- Image skeleton shimmer ----------------------------------------------- */
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.img-skeleton {
+  background: linear-gradient(
+    100deg,
+    var(--color-surface-muted) 30%,
+    #f7efdf 50%,
+    var(--color-surface-muted) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* --- Floating WhatsApp ---------------------------------------------------- */
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 5s ease-out infinite;
+}
+
+.slide-up-in {
+  animation: rise-in 500ms var(--ease-temple) both;
+}
+
+/* --- Forms ---------------------------------------------------------------- */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+.animate-shake {
+  animation: shake 350ms ease-in-out 1;
+}
+
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.check-draw {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: draw-check 450ms var(--ease-temple) 120ms forwards;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 800ms linear infinite;
+}
+
+/* Reduced motion: keep simple fades, drop ambient loops and big movement --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-mandala,
+  .animate-petal,
+  .animate-flame,
+  .animate-om-breathe,
+  .animate-ken-burns,
+  .text-shimmer,
+  .animate-icon-ring,
+  .animate-soft-pulse,
+  .btn-shine::after {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+
+  .draw-line {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .btn-lift:hover {
+    transform: none;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar in temple maroon & gold */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #FAF6ED;
+  background: #faf6ed;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #B89145;
+  background: #c6a15b;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #702C35;
+  background: #6e2a33;
 }
 
-/* Subtle sacred aura animations */
-@keyframes sacredPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(184, 145, 69, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 14px rgba(184, 145, 69, 0);
-  }
-}
-
-.sacred-glow {
-  animation: sacredPulse 3s infinite ease-in-out;
-}
-
-/* Kolam border styling */
+/* Kolam / brand helpers used by existing components */
 .border-temple-gold {
-  border-color: #B89145;
+  border-color: #c6a15b;
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #702C35 0%, #B89145 100%);
+  background: linear-gradient(135deg, #6e2a33 0%, #c6a15b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

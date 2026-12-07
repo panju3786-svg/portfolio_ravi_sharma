@@ -24,14 +24,16 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
   return (
     <div
-      className={`relative mb-10 sm:mb-14 ${isCenter ? "text-center mx-auto" : "text-left"} max-w-3xl ${className}`}
+      className={`relative mb-8 max-w-3xl sm:mb-12 ${
+        isCenter ? "mx-auto text-center" : "text-left"
+      } ${className}`}
     >
       {eyebrow && (
         <span
-          className={`inline-block text-xs uppercase tracking-widest font-semibold px-3 py-1 rounded-full mb-3 border ${
+          className={`mb-3 inline-block rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ${
             light
-              ? "bg-[#FAF6ED]/10 text-[#D4AF37] border-[#D4AF37]/30"
-              : "bg-[#702C35]/10 text-[#702C35] border-[#702C35]/20"
+              ? "border-accent/40 bg-background/10 text-gold-light"
+              : "border-border bg-surface text-accent-strong"
           }`}
         >
           {eyebrow}
@@ -39,8 +41,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       )}
 
       <h2
-        className={`text-2xl sm:text-3xl md:text-4xl font-serif font-bold tracking-tight leading-tight ${
-          light ? "text-[#FAF6ED]" : "text-[#702C35]"
+        className={`font-serif text-2xl font-bold leading-snug tracking-tight sm:text-3xl lg:text-4xl ${
+          light ? "text-background" : "text-primary"
         }`}
       >
         {title}
@@ -52,8 +54,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       {subtitle && (
         <p
-          className={`text-sm sm:text-base md:text-lg leading-relaxed ${
-            light ? "text-[#EFE3CF]/90" : "text-[#786B5C]"
+          className={`text-sm leading-relaxed sm:text-base ${
+            light ? "text-background/80" : "text-muted"
           }`}
         >
           {subtitle}

@@ -44,13 +44,15 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
       if (e.key === "ArrowRight") handleNext();
     };
 
+    const previousOverflow = document.body.style.overflow;
+
     if (currentIndex !== null) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     }
 
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [currentIndex, onClose, handlePrev, handleNext]);
@@ -61,21 +63,22 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Image Lightbox"
-      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col items-center justify-between p-4 sm:p-6"
+      aria-label={locale === "ta" ? "புகைப்படம் பெரிதாக்கப்பட்டது" : "Image lightbox"}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black/90 p-4 backdrop-blur-md sm:p-6"
     >
       {/* Top Bar with Counter and Close Button */}
-      <div className="w-full max-w-5xl flex items-center justify-between text-[#FAF6ED] pt-2 z-10">
-        <div className="text-xs sm:text-sm font-semibold tracking-wider text-[#D4AF37]">
+      <div className="z-10 flex w-full max-w-5xl items-center justify-between pt-2 text-background">
+        <div className="text-xs font-semibold tracking-wider text-gold-light sm:text-sm">
           {currentIndex + 1} / {items.length}
         </div>
         <button
           onClick={onClose}
           type="button"
-          className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#FAF6ED] transition-colors focus:outline-hidden"
-          aria-label="Close Lightbox"
+          autoFocus
+          className="rounded-full bg-surface/10 p-2.5 text-background transition-colors hover:bg-surface/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
+          aria-label={locale === "ta" ? "மூடு" : "Close lightbox"}
         >
-          <X className="w-6 h-6" />
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
@@ -85,7 +88,7 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
         <button
           onClick={handlePrev}
           type="button"
-          className="absolute left-2 sm:left-4 z-20 p-2.5 sm:p-3 rounded-full bg-black/50 hover:bg-black/80 text-[#FAF6ED] border border-[#B89145]/40 transition-all hover:scale-110 focus:outline-hidden"
+          className="absolute left-2 sm:left-4 z-20 p-2.5 sm:p-3 rounded-full bg-black/50 hover:bg-black/80 text-background border border-border transition-all hover:scale-110 focus:outline-hidden"
           aria-label="Previous photograph"
         >
           <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -107,7 +110,7 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
         <button
           onClick={handleNext}
           type="button"
-          className="absolute right-2 sm:right-4 z-20 p-2.5 sm:p-3 rounded-full bg-black/50 hover:bg-black/80 text-[#FAF6ED] border border-[#B89145]/40 transition-all hover:scale-110 focus:outline-hidden"
+          className="absolute right-2 sm:right-4 z-20 p-2.5 sm:p-3 rounded-full bg-black/50 hover:bg-black/80 text-background border border-border transition-all hover:scale-110 focus:outline-hidden"
           aria-label="Next photograph"
         >
           <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -116,10 +119,10 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
 
       {/* Bottom Caption Bar */}
       <div className="w-full max-w-3xl text-center pb-2 z-10">
-        <h4 className="font-serif text-lg sm:text-xl font-bold text-[#FAF6ED]">
+        <h4 className="font-serif text-lg sm:text-xl font-bold text-background">
           {currentItem.title[locale]}
         </h4>
-        <p className="text-xs sm:text-sm text-[#D4AF37] mt-0.5 flex items-center justify-center gap-1">
+        <p className="text-xs sm:text-sm text-gold-light mt-0.5 flex items-center justify-center gap-1">
           <MapPin className="w-3.5 h-3.5" />
           <span>{currentItem.location[locale]}</span>
         </p>

@@ -1,31 +1,23 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Sans_Tamil, Noto_Serif_Tamil } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const notoSansTamil = Noto_Sans_Tamil({
+  variable: "--font-noto-sans-tamil",
+  subsets: ["tamil", "latin"],
   display: "swap",
 });
 
-const notoTamil = Noto_Sans_Tamil({
-  variable: "--font-noto-tamil",
-  subsets: ["tamil"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const notoSerifTamil = Noto_Serif_Tamil({
+  variable: "--font-noto-serif-tamil",
+  subsets: ["tamil", "latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "ரவி சர்மா சிவாச்சாரியார் | Sri Nagarathar Sivan Temple, Karaikudi",
-  description: "Bilingual portfolio of Ravi Sharma, Sivachariyar at Sri Nagarathar Sivan Temple in Karaikudi, Tamil Nadu.",
+  description:
+    "Bilingual portfolio of Ravi Sharma, Sivachariyar at Sri Nagarathar Sivan Temple in Karaikudi, Tamil Nadu.",
 };
 
 export default function RootLayout({
@@ -36,9 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="ta"
-      className={`${cormorant.variable} ${notoTamil.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${notoSansTamil.variable} ${notoSerifTamil.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF6ED] text-[#342720]">
+      <body className="min-h-full flex flex-col bg-background text-text">
         {children}
       </body>
     </html>

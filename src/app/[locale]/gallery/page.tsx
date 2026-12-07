@@ -37,8 +37,8 @@ export default async function GalleryPage({
   const dict = getDictionary(locale);
 
   return (
-    <div className="py-12 sm:py-20 bg-[#FAF6ED]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="section-pad bg-background">
+      <div className="container-page">
         <SectionHeading
           eyebrow={locale === "ta" ? "நேரடிப் பதிவுகள்" : "Ceremonial Archive"}
           title={dict.gallerySection.heading}
@@ -46,8 +46,8 @@ export default async function GalleryPage({
         />
 
         {/* Authenticity Notice */}
-        <div className="mb-10 max-w-3xl mx-auto p-4 rounded-xl bg-[#EFE3CF]/60 border border-[#B89145]/30 flex items-center gap-3 text-xs sm:text-sm text-[#786B5C]">
-          <ShieldCheck className="w-5 h-5 text-[#702C35] shrink-0" />
+        <div className="mb-10 max-w-3xl mx-auto p-4 rounded-xl bg-surface-muted/60 border border-border flex items-center gap-3 text-xs sm:text-sm text-muted">
+          <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
           <p>{dict.gallerySection.photoNotice}</p>
         </div>
 

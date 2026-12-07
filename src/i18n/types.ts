@@ -2,6 +2,14 @@ export type Locale = "ta" | "en";
 
 export interface TranslationDictionary {
   locale: Locale;
+  a11y: {
+    skipToContent: string;
+    openMenu: string;
+    closeMenu: string;
+    languageSelect: string;
+    whatsappChat: string;
+    callNow: string;
+  };
   meta: {
     siteTitle: string;
     siteDescription: string;
@@ -17,6 +25,13 @@ export interface TranslationDictionary {
     switchLang: string;
     otherLang: string;
     quickCall: string;
+    servicesShort: string;
+    aboutShort: string;
+    galleryShort: string;
+    contactShort: string;
+    menu: string;
+    closeMenu: string;
+    language: string;
   };
   hero: {
     eyebrow: string;
@@ -29,6 +44,11 @@ export interface TranslationDictionary {
     exploreServicesBtn: string;
     contactBtn: string;
     directCallBtn: string;
+    callNowBtn: string;
+    whatsappBtn: string;
+    whatsappMessage: string;
+    trust: string[];
+    portraitAlt: string;
   };
   aboutPreview: {
     heading: string;
@@ -42,12 +62,18 @@ export interface TranslationDictionary {
       title: string;
       desc: string;
     }[];
+    facts: {
+      value: string;
+      label: string;
+    }[];
+    photoAlt: string;
   };
   servicesSection: {
     heading: string;
     subheading: string;
     viewAllBtn: string;
     enquireBtn: string;
+    enquireShort: string;
     callBtn: string;
   };
   communitySection: {
@@ -94,6 +120,8 @@ export interface TranslationDictionary {
       locationPlaceholder: string;
       details: string;
       detailsPlaceholder: string;
+      message: string;
+      messagePlaceholder: string;
       submitBtn: string;
       submittingBtn: string;
     };
@@ -104,6 +132,7 @@ export interface TranslationDictionary {
       ceremonyRequired: string;
     };
     notice: string;
+    directionsBtn: string;
   };
   footer: {
     about: string;
@@ -113,5 +142,8 @@ export interface TranslationDictionary {
     templeText: string;
     rightsReserved: string;
     noteOnPhotos: string;
+    share: string;
+    shareCopied: string;
+    shareAria: string;
   };
 }

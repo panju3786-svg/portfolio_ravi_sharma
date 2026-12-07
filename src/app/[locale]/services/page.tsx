@@ -39,8 +39,8 @@ export default async function ServicesPage({
   const dict = getDictionary(locale);
 
   return (
-    <div className="py-12 sm:py-20 bg-[#FAF6ED]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="section-pad bg-background">
+      <div className="container-page">
         <SectionHeading
           eyebrow={locale === "ta" ? "வைதீக முறைகள்" : "Vedic Protocols"}
           title={dict.servicesSection.heading}
@@ -53,14 +53,14 @@ export default async function ServicesPage({
         </div>
 
         {/* Ethical / Traditional Guidance Notice */}
-        <div className="bg-[#EFE3CF]/60 border border-[#B89145]/40 rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto mb-16 text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#702C35] text-[#FAF6ED] mb-1">
-            <HelpCircle className="w-5 h-5 text-[#D4AF37]" />
+        <div className="bg-surface-muted/60 border border-border rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto mb-16 text-center space-y-2">
+          <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-background mb-1">
+            <HelpCircle className="w-5 h-5 text-gold-light" />
           </div>
-          <h4 className="font-serif text-lg sm:text-xl font-bold text-[#702C35]">
+          <h4 className="font-serif text-lg sm:text-xl font-bold text-primary">
             {locale === "ta" ? "சாஸ்திர நெறி மற்றும் ஆசார வழிகாட்டல்" : "Scriptural Sanctity & Guidance"}
           </h4>
-          <p className="text-xs sm:text-sm text-[#786B5C] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xs sm:text-sm text-muted leading-relaxed max-w-2xl mx-auto">
             {locale === "ta"
               ? "அனைத்து வைதீகச் சடங்குகளும் வேத ஆகம விதிகளின்படி இறைவனின் திருவருளையும் மனசாந்தியையும் வேண்டி மட்டுமே நடத்தப்படுகின்றன. குறிப்பிட்ட பலன்களையோ அல்லது அதிசயங்களையோ உறுதிப்படுத்துவதில்லை. அவரவர் சிரத்தையுடனும் பக்தியுடனும் செய்யப்படும் சடங்குகள் மங்களம் அருளும்."
               : "All Vedic rituals and ceremonies are conducted faithfully to invoke divine blessings, inner peace, and family harmony in accordance with classical scriptures. No guaranteed financial, health, or supernatural outcomes are promised."}
@@ -68,7 +68,7 @@ export default async function ServicesPage({
         </div>
 
         {/* Consultation Call Banner */}
-        <div className="bg-gradient-to-r from-[#702C35] via-[#521F26] to-[#702C35] text-[#FAF6ED] rounded-3xl p-8 sm:p-12 text-center border-2 border-[#B89145] shadow-xl">
+        <div className="bg-gradient-to-r from-[#702C35] via-[#521F26] to-[#702C35] text-background rounded-3xl p-8 sm:p-12 text-center border-2 border-border shadow-xl">
           <h3 className="font-serif text-2xl sm:text-3xl font-bold mb-3">
             {locale === "ta"
               ? "சடங்கு குறித்த கூடுதல் தகவல்களுக்கு தொடர்புகொள்ளவும்"

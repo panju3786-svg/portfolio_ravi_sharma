@@ -38,8 +38,8 @@ export default async function ContactPage({
   const dict = getDictionary(locale);
 
   return (
-    <div className="py-12 sm:py-20 bg-[#FAF6ED]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="section-pad bg-background">
+      <div className="container-page">
         <SectionHeading
           eyebrow={locale === "ta" ? "தொடர்பு & முன்பதிவு" : "Direct Enquiries"}
           title={dict.contactSection.heading}
@@ -50,40 +50,39 @@ export default async function ContactPage({
           {/* Left Column: Compact Profile Card & Contact Info */}
           <div className="lg:col-span-5 space-y-6">
             {/* Priest Profile Card with Portrait */}
-            <div className="bg-white rounded-2xl p-6 border-2 border-[#B89145]/40 shadow-lg overflow-hidden">
-              <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[#B89145]/20">
-                <div className="relative w-20 h-24 rounded-xl overflow-hidden border-2 border-[#B89145] shrink-0 bg-[#EFE3CF]">
+            <div className="bg-surface rounded-2xl p-6 border-2 border-border shadow-lg overflow-hidden">
+              <div className="flex items-center gap-4 mb-6 pb-6 border-b border-border">
+                <div className="relative w-20 h-24 rounded-xl overflow-hidden border-2 border-border shrink-0 bg-surface-muted">
                   <ImageWithFallback
                     src={siteConfig.images.portrait}
                     alt={locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
                     fill
                     sizes="80px"
                     className="object-cover object-top"
-                    showUploadHint={false}
-                  />
+                    />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-[#702C35]">
+                  <h3 className="font-serif text-xl font-bold text-primary">
                     {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
                   </h3>
-                  <p className="text-xs text-[#B89145] font-semibold mt-0.5">
+                  <p className="text-xs text-accent-strong font-semibold mt-0.5">
                     {locale === "ta" ? siteConfig.title.ta : siteConfig.title.en}
                   </p>
-                  <p className="text-xs text-[#786B5C] mt-1">
+                  <p className="text-xs text-muted mt-1">
                     {locale === "ta" ? siteConfig.temple.ta : siteConfig.temple.en}
                   </p>
                 </div>
               </div>
 
               {/* Direct Touchpoints */}
-              <div className="space-y-4 text-sm text-[#342720]">
+              <div className="space-y-4 text-sm text-text">
                 {/* Temple */}
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-[#EFE3CF] text-[#702C35] shrink-0 mt-0.5">
+                  <div className="p-2 rounded-lg bg-surface-muted text-primary shrink-0 mt-0.5">
                     <Building2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-[#786B5C] uppercase block">
+                    <span className="text-xs font-semibold text-muted uppercase block">
                       {dict.contactSection.templeLabel}
                     </span>
                     <span className="font-medium text-xs sm:text-sm">
@@ -94,11 +93,11 @@ export default async function ContactPage({
 
                 {/* Location */}
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-[#EFE3CF] text-[#702C35] shrink-0 mt-0.5">
+                  <div className="p-2 rounded-lg bg-surface-muted text-primary shrink-0 mt-0.5">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-[#786B5C] uppercase block">
+                    <span className="text-xs font-semibold text-muted uppercase block">
                       {dict.contactSection.locationLabel}
                     </span>
                     <span className="font-medium text-xs sm:text-sm">
@@ -109,16 +108,16 @@ export default async function ContactPage({
 
                 {/* Direct Phone */}
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-[#EFE3CF] text-[#702C35] shrink-0 mt-0.5">
+                  <div className="p-2 rounded-lg bg-surface-muted text-primary shrink-0 mt-0.5">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-[#786B5C] uppercase block">
+                    <span className="text-xs font-semibold text-muted uppercase block">
                       {dict.contactSection.phoneLabel}
                     </span>
                     <a
                       href={siteConfig.contact.phoneLink}
-                      className="font-bold text-base text-[#702C35] hover:underline"
+                      className="font-bold text-base text-primary hover:underline"
                     >
                       {siteConfig.contact.phoneFormatted}
                     </a>
@@ -127,18 +126,18 @@ export default async function ContactPage({
 
                 {/* WhatsApp */}
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-[#EFE3CF] text-[#25D366] shrink-0 mt-0.5">
-                    <MessageCircle className="w-4 h-4 fill-[#25D366]" />
+                  <div className="p-2 rounded-lg bg-surface-muted text-whatsapp shrink-0 mt-0.5">
+                    <MessageCircle className="w-4 h-4 fill-whatsapp" />
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-[#786B5C] uppercase block">
+                    <span className="text-xs font-semibold text-muted uppercase block">
                       {dict.contactSection.whatsappLabel}
                     </span>
                     <a
                       href={siteConfig.contact.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-bold text-base text-[#25D366] hover:underline"
+                      className="font-bold text-base text-whatsapp hover:underline"
                     >
                       +91 98432 33624 (WhatsApp)
                     </a>
@@ -147,19 +146,19 @@ export default async function ContactPage({
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-8 pt-6 border-t border-[#B89145]/20 flex flex-col gap-3">
+              <div className="mt-8 pt-6 border-t border-border flex flex-col gap-3">
                 <a
                   href={siteConfig.contact.phoneLink}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#702C35] hover:bg-[#521F26] text-[#FAF6ED] font-semibold text-sm transition-colors shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-primary hover:bg-primary-dark text-background font-semibold text-sm transition-colors shadow-sm"
                 >
-                  <Phone className="w-4 h-4 text-[#D4AF37]" />
+                  <Phone className="w-4 h-4 text-gold-light" />
                   <span>{locale === "ta" ? "நேரடியாக அழைக்க" : "Call Directly"}</span>
                 </a>
                 <a
                   href={siteConfig.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-sm transition-colors shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold text-sm transition-colors shadow-sm"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{locale === "ta" ? "வாட்ஸ்அப்பில் செய்தி அனுப்ப" : "Message on WhatsApp"}</span>
@@ -168,8 +167,8 @@ export default async function ContactPage({
             </div>
 
             {/* Rotary Club Reference Card */}
-            <div className="bg-[#EFE3CF]/60 rounded-xl p-4 border border-[#B89145]/30 text-xs text-[#786B5C] space-y-1">
-              <p className="font-semibold text-[#702C35]">
+            <div className="bg-surface-muted/60 rounded-xl p-4 border border-border text-xs text-muted space-y-1">
+              <p className="font-semibold text-primary">
                 {locale === "ta" ? siteConfig.community.rotaryClub.ta : siteConfig.community.rotaryClub.en}
               </p>
               <p>

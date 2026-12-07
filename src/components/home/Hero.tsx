@@ -1,12 +1,17 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/content/site-config";
 import { Locale, TranslationDictionary } from "@/i18n/types";
-import { ImageWithFallback } from "../ui/ImageWithFallback";
 import { Button } from "../ui/Button";
-import { MapPin, Phone, Sparkles, Building2, ShieldCheck, Flame } from "lucide-react";
+import { HeroBackground } from "./HeroBackground";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import {
+  MapPin,
+  Phone,
+  MessageCircle,
+  Flame,
+  ShieldCheck,
+} from "lucide-react";
 
 interface HeroProps {
   locale: Locale;
@@ -14,142 +19,178 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ locale, dict }) => {
+  const whatsappUrl = buildWhatsAppUrl(dict.hero.whatsappMessage);
+  const trustIcons = [Flame, MapPin, MessageCircle];
+
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 bg-gradient-to-b from-[#FAF6ED] via-[#FAF6ED] to-[#EFE3CF]/40 border-b border-[#B89145]/20">
-      {/* Decorative Temple Pattern Glow in Background */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#B89145]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#702C35]/5 rounded-full blur-3xl pointer-events-none" />
+    <section className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-background to-surface-muted/45">
+      <HeroBackground />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-primary/5 blur-3xl"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Headings & Actions */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-left">
-            {/* Temple & Location Eyebrow */}
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#702C35]/10 text-[#702C35] text-xs sm:text-sm font-semibold border border-[#702C35]/20">
-                <Building2 className="w-3.5 h-3.5 text-[#B89145]" />
-                <span>{dict.hero.eyebrow}</span>
-              </span>
+      {/* Faint rotating mandala in background (desktop only) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 top-1/2 hidden -translate-y-1/2 opacity-[0.06] md:block"
+      >
+        <svg
+          width="520"
+          height="520"
+          viewBox="0 0 200 200"
+          fill="none"
+          className="animate-mandala text-primary"
+        >
+          <circle cx="100" cy="100" r="90" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 4" />
+          <circle cx="100" cy="100" r="72" stroke="currentColor" strokeWidth="0.6" />
+          <circle cx="100" cy="100" r="52" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 3" />
+          <circle cx="100" cy="100" r="30" stroke="currentColor" strokeWidth="0.6" />
+          <path
+            d="M100 10 L106 42 L135 22 L120 52 L156 44 L132 70 L170 76 L138 92 L172 110 L138 116 L160 144 L126 134 L136 170 L108 148 L100 186 L92 148 L64 170 L74 134 L40 144 L62 116 L28 110 L62 92 L30 76 L68 70 L44 44 L80 52 L65 22 L94 42 Z"
+            stroke="currentColor"
+            strokeWidth="0.6"
+          />
+        </svg>
+      </div>
 
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#EFE3CF] text-[#786B5C] text-xs font-medium border border-[#B89145]/30">
-                <MapPin className="w-3 h-3 text-[#B89145]" />
-                <span>{dict.hero.locationBadge}</span>
-              </span>
-            </div>
+      {/* Softly floating marigold/gold particles (desktop only) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
+        {[
+          { left: "12%", delay: "0s", duration: "14s" },
+          { left: "28%", delay: "3s", duration: "17s" },
+          { left: "48%", delay: "6s", duration: "15s" },
+          { left: "66%", delay: "2s", duration: "18s" },
+          { left: "82%", delay: "5s", duration: "16s" },
+          { left: "92%", delay: "8s", duration: "19s" },
+        ].map((p, idx) => (
+          <span
+            key={idx}
+            className="animate-petal absolute bottom-0 h-2 w-2 rounded-full bg-accent/35"
+            style={{
+              left: p.left,
+              animationDelay: p.delay,
+              animationDuration: p.duration,
+            }}
+          />
+        ))}
+      </div>
 
-            {/* Main Priest Title Tag */}
-            <div className="mb-2">
-              <p className="text-sm sm:text-base font-semibold text-[#B89145] tracking-wide uppercase">
-                {locale === "ta" ? siteConfig.title.ta : siteConfig.title.en}
-              </p>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#342720]">
-                {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
-              </h2>
-            </div>
+      <div className="container-page relative z-10 section-pad">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* Text column */}
+          <div className="max-w-2xl">
+            <p
+              className="animate-rise inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-primary sm:text-sm"
+              style={{ animationDelay: "0ms" }}
+            >
+              <MapPin className="h-3.5 w-3.5 text-accent-strong" aria-hidden="true" />
+              <span>{dict.hero.locationBadge}</span>
+            </p>
 
-            {/* Main Spiritual Heading */}
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-[#702C35] leading-tight tracking-tight mt-1 mb-4">
+            <h1
+              className="animate-rise text-shimmer mt-4 font-serif text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.45] tracking-tight text-primary"
+              style={{ animationDelay: "100ms" }}
+            >
               {dict.hero.heading}
             </h1>
 
-            {/* Subheading / Description */}
-            <p className="text-base sm:text-lg text-[#786B5C] leading-relaxed max-w-2xl mb-8">
+            <p
+              className="animate-rise mt-4 text-base leading-[1.8] text-muted sm:text-lg"
+              style={{ animationDelay: "200ms" }}
+            >
               {dict.hero.description}
             </p>
 
-            {/* Call-to-action buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
+            <div
+              className="animate-rise mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ animationDelay: "300ms" }}
+            >
               <Button
-                href={`/${locale}/services`}
+                href={siteConfig.contact.phoneLink}
                 variant="primary"
                 size="lg"
-                className="font-semibold shadow-lg text-center"
-                icon={<Sparkles className="w-4 h-4 text-[#D4AF37]" />}
+                className="btn-lift btn-shine w-full sm:w-auto"
+                icon={<Phone className="h-4 w-4 text-gold-light animate-icon-ring" />}
               >
-                {dict.hero.exploreServicesBtn}
+                {dict.hero.callNowBtn}
               </Button>
-
               <Button
-                href={`/${locale}/contact`}
-                variant="secondary"
+                href={whatsappUrl}
+                external
+                variant="whatsapp"
                 size="lg"
-                className="font-semibold text-center"
-                icon={<Phone className="w-4 h-4 text-[#702C35]" />}
+                className="btn-lift w-full sm:w-auto"
+                icon={<MessageCircle className="h-4 w-4" />}
               >
-                {dict.hero.contactBtn}
+                {dict.hero.whatsappBtn}
               </Button>
             </div>
 
-            {/* Trust Highlights: Verified Service at Sri Nagarathar Sivan Temple */}
-            <div className="mt-10 pt-6 border-t border-[#B89145]/30 grid grid-cols-2 sm:grid-cols-3 gap-4">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#EFE3CF] flex items-center justify-center shrink-0">
-                  <Flame className="w-4 h-4 text-[#702C35]" />
-                </div>
-                <span className="text-xs font-semibold text-[#342720]">
-                  {locale === "ta" ? "வேத ஆகம முறை" : "Vedic Agama Rites"}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#EFE3CF] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-[#702C35]" />
-                </div>
-                <span className="text-xs font-semibold text-[#342720]">
-                  {locale === "ta" ? "நேரடி தொடர்பு" : "Direct Priest Access"}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
-                <div className="w-8 h-8 rounded-full bg-[#EFE3CF] flex items-center justify-center shrink-0">
-                  <Building2 className="w-4 h-4 text-[#702C35]" />
-                </div>
-                <span className="text-xs font-semibold text-[#342720]">
-                  {locale === "ta" ? "நகரத்தார் கோவில்" : "Nagarathar Temple"}
-                </span>
-              </div>
-            </div>
+            <ul
+              className="animate-rise mt-8 flex flex-wrap gap-2.5 pt-2"
+              style={{ animationDelay: "400ms" }}
+            >
+              {dict.hero.trust.map((point, index) => {
+                const Icon = trustIcons[index] ?? ShieldCheck;
+                return (
+                  <li
+                    key={point}
+                    className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-surface px-3.5 py-2 shadow-card"
+                  >
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-surface-muted text-primary">
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="text-[13px] font-medium leading-snug text-text">
+                      {point}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          {/* Right Column: Ravi Sharma Portrait Card */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-md">
-              {/* Outer Decorative Gold Frame */}
-              <div className="absolute -inset-3 sm:-inset-4 rounded-3xl bg-gradient-to-tr from-[#B89145]/40 via-[#FAF6ED] to-[#702C35]/30 transform -rotate-1 pointer-events-none" />
-
-              {/* Main Portrait Container */}
-              <div className="relative rounded-2xl overflow-hidden bg-white shadow-2xl border-4 border-[#B89145] aspect-[4/5] w-full">
-                <ImageWithFallback
-                  src={siteConfig.images.portrait}
-                  alt={locale === "ta" ? "சிவாச்சாரியார் ரவி சர்மா - ஸ்ரீ நகரத்தார் சிவன் கோவில்" : "Ravi Sharma Sivachariyar - Sri Nagarathar Sivan Temple"}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 450px"
-                  className="object-cover object-top"
-                  showUploadHint={true}
+          {/* Visual column (below the text on mobile so CTAs stay above the fold) */}
+          <div className="flex justify-center lg:justify-end">
+            <div className="w-full max-w-md">
+              <div className="relative mx-auto max-w-[360px] sm:max-w-[400px]">
+                {/* Thin double gold outline offset 12px behind the arch */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-3 translate-x-2 translate-y-2 rounded-t-[999px] rounded-b-[28px] border border-accent/45"
                 />
-
-                {/* Subtle Gradient Shade at bottom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#521F26] via-transparent to-transparent opacity-80" />
-
-                {/* Name Overlay in Portrait Card */}
-                <div className="absolute bottom-0 left-0 right-0 p-5 text-center text-[#FAF6ED]">
-                  <p className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold mb-0.5">
-                    {locale === "ta" ? siteConfig.title.ta : siteConfig.title.en}
-                  </p>
-                  <h3 className="font-serif text-2xl font-bold tracking-wide">
-                    {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
-                  </h3>
-                  <p className="text-xs text-[#FAF6ED]/80 mt-0.5">
-                    {locale === "ta" ? siteConfig.temple.ta : siteConfig.temple.en}
-                  </p>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1.5 translate-x-1 translate-y-1 rounded-t-[999px] rounded-b-[26px] border border-accent/25"
+                />
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[24px] border border-accent/35 bg-surface-muted shadow-soft">
+                  <Image
+                    src="/images/ravi-sharma-hero.jpg"
+                    alt={dict.hero.portraitAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 400px"
+                    className="animate-ken-burns object-cover"
+                  />
                 </div>
               </div>
 
-              {/* Verified Badge Floating on Corner */}
-              <div className="absolute -bottom-3 -right-2 sm:-right-4 bg-[#702C35] text-[#FAF6ED] py-1.5 px-3.5 rounded-full border-2 border-[#D4AF37] shadow-lg flex items-center gap-1.5 text-xs font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>{locale === "ta" ? "காரைக்குடி" : "Karaikudi, TN"}</span>
+              <div className="mt-5 rounded-[32px] border border-accent/25 bg-gradient-to-b from-surface to-background px-6 py-4 text-center shadow-card">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-strong">
+                  {locale === "ta" ? siteConfig.title.ta : siteConfig.title.en}
+                </p>
+                <p className="mt-0.5 font-serif text-xl font-bold text-primary sm:text-2xl">
+                  {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
+                </p>
+                <p className="mt-0.5 text-xs text-muted">
+                  {locale === "ta" ? siteConfig.temple.ta : siteConfig.temple.en}
+                  {" · "}
+                  {locale === "ta" ? siteConfig.location.ta : siteConfig.location.en}
+                </p>
               </div>
             </div>
           </div>

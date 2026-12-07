@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { Locale, TranslationDictionary } from "@/i18n/types";
 import { ChevronDown, HelpCircle } from "lucide-react";
 
@@ -11,41 +11,56 @@ interface FAQAccordionProps {
 
 export const FAQAccordion: React.FC<FAQAccordionProps> = ({ dict }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
+  const baseId = useId();
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4">
+    <div className="mx-auto max-w-3xl space-y-3">
       {dict.faqSection.items.map((item, idx) => {
         const isOpen = openIndex === idx;
+        const panelId = `${baseId}-panel-${idx}`;
+        const triggerId = `${baseId}-trigger-${idx}`;
+
         return (
           <div
             key={idx}
-            className="rounded-2xl border border-[#B89145]/30 bg-white overflow-hidden shadow-xs transition-all duration-200"
+            className="overflow-hidden rounded-xl border border-border bg-surface shadow-card"
           >
-            <button
-              onClick={() => toggle(idx)}
-              type="button"
-              className="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 focus:outline-hidden group"
-              aria-expanded={isOpen}
-            >
-              <span className="font-serif font-bold text-base sm:text-lg text-[#702C35] group-hover:text-[#521F26] transition-colors flex items-center gap-2.5">
-                <HelpCircle className="w-4 h-4 text-[#B89145] shrink-0" />
-                <span>{item.question}</span>
-              </span>
-              <span
-                className={`p-1.5 rounded-full bg-[#EFE3CF]/60 text-[#702C35] transition-transform duration-300 shrink-0 ${
-                  isOpen ? "rotate-180 bg-[#702C35] text-[#FAF6ED]" : ""
-                }`}
+            <h3>
+              <button
+                id={triggerId}
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? null : idx)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                className="flex min-h-14 w-full items-center justify-between gap-4 px-4 py-4 text-left transition-colors duration-200 hover:bg-surface-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:px-6"
               >
-                <ChevronDown className="w-4 h-4" />
-              </span>
-            </button>
+                <span className="flex items-start gap-2.5 font-serif text-base font-bold text-primary sm:text-lg">
+                  <HelpCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong"
+                    aria-hidden="true"
+                  />
+                  <span>{item.question}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors duration-200 ${
+                    isOpen
+                      ? "rotate-180 bg-primary text-background"
+                      : "bg-surface-muted text-primary"
+                  }`}
+                >
+                  <ChevronDown className="h-4 w-4" />
+                </span>
+              </button>
+            </h3>
 
             {isOpen && (
-              <div className="px-6 pb-5 pt-1 text-sm sm:text-base text-[#786B5C] leading-relaxed border-t border-[#B89145]/15 bg-[#FAF6ED]/30">
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                className="border-t border-border bg-background/60 px-4 pb-5 pt-3 text-sm leading-[1.8] text-muted sm:px-6 sm:text-base"
+              >
                 {item.answer}
               </div>
             )}

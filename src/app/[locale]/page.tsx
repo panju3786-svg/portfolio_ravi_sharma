@@ -15,6 +15,9 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight, Phone, MessageCircle, MapPin, Building2 } from "lucide-react";
 import { siteConfig } from "@/content/site-config";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+export const instant = false;
 
 export async function generateMetadata({
   params,
@@ -48,21 +51,21 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 1. Hero Section */}
+      {/* 1. Hero — identity, trust, and call actions above the fold */}
       <Hero locale={locale} dict={dict} />
 
-      {/* 2. About Priest Preview */}
+      {/* 2. About the priest */}
       <AboutPreview locale={locale} dict={dict} />
 
-      {/* 3. Religious and Vedic Services Preview */}
+      {/* 3. Services */}
       <ServicesPreview locale={locale} dict={dict} />
 
-      {/* 4. Community & Rotary Involvement */}
+      {/* 4. Community & Rotary involvement */}
       <CommunityPreview locale={locale} dict={dict} />
 
-      {/* 5. Photo Gallery Showcase */}
-      <section className="py-16 sm:py-24 bg-[#FAF6ED] border-b border-[#B89145]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 5. Photo gallery */}
+      <section className="section-pad border-b border-border/70 bg-background">
+        <div className="container-page">
           <SectionHeading
             eyebrow={locale === "ta" ? "நிகழ்வுப் படங்கள்" : "Sacred Moments"}
             title={dict.gallerySection.heading}
@@ -71,12 +74,12 @@ export default async function HomePage({
 
           <GalleryGrid locale={locale} dict={dict} limit={6} />
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Button
               href={`/${locale}/gallery`}
-              variant="primary"
+              variant="secondary"
               size="lg"
-              icon={<ArrowRight className="w-4 h-4" />}
+              icon={<ArrowRight className="h-4 w-4" />}
             >
               {dict.gallerySection.viewAllBtn}
             </Button>
@@ -84,9 +87,9 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 6. FAQ Section */}
-      <section className="py-16 sm:py-24 bg-[#EFE3CF]/30 border-b border-[#B89145]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 6. FAQ */}
+      <section className="section-pad border-b border-border/70 bg-surface-muted/40">
+        <div className="container-page">
           <SectionHeading
             eyebrow={locale === "ta" ? "வழிகாட்டுதல்" : "Help & Guidance"}
             title={dict.faqSection.heading}
@@ -97,94 +100,125 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 7. Direct Contact & Enquiry Section */}
-      <section className="py-16 sm:py-24 bg-[#FAF6ED] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 7. Direct contact & enquiry */}
+      <section className="section-pad bg-background">
+        <div className="container-page">
           <SectionHeading
             eyebrow={locale === "ta" ? "நேரடித் தொடர்பு" : "Get in Touch"}
             title={dict.contactSection.heading}
             subtitle={dict.contactSection.subheading}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Column: Direct Info Card */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#B89145]/30 shadow-md">
-                <h3 className="font-serif text-2xl font-bold text-[#702C35] mb-4">
+          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Direct contact card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-8">
+                <h3 className="font-serif text-xl font-bold text-primary sm:text-2xl">
                   {locale === "ta" ? siteConfig.name.ta : siteConfig.name.en}
                 </h3>
-                <p className="text-sm font-semibold text-[#B89145] mb-6">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-accent-strong">
                   {locale === "ta" ? siteConfig.title.ta : siteConfig.title.en}
                 </p>
 
-                <div className="space-y-4 text-sm text-[#342720]">
+                <dl className="mt-6 space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <Building2 className="w-5 h-5 text-[#B89145] shrink-0 mt-0.5" />
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface-muted text-primary">
+                      <Building2 className="h-4 w-4" aria-hidden="true" />
+                    </span>
                     <div>
-                      <p className="font-semibold text-xs text-[#786B5C] uppercase">
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
                         {dict.contactSection.templeLabel}
-                      </p>
-                      <p className="mt-0.5">
-                        {locale === "ta" ? siteConfig.temple.address.ta : siteConfig.temple.address.en}
-                      </p>
+                      </dt>
+                      <dd className="mt-0.5 leading-relaxed text-text">
+                        {locale === "ta"
+                          ? siteConfig.temple.address.ta
+                          : siteConfig.temple.address.en}
+                      </dd>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-[#B89145] shrink-0 mt-0.5" />
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface-muted text-primary">
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                    </span>
                     <div>
-                      <p className="font-semibold text-xs text-[#786B5C] uppercase">
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                        {dict.contactSection.locationLabel}
+                      </dt>
+                      <dd className="mt-0.5 text-text">
+                        {locale === "ta"
+                          ? siteConfig.location.ta
+                          : siteConfig.location.en}
+                      </dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface-muted text-primary">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
                         {dict.contactSection.phoneLabel}
-                      </p>
-                      <a
-                        href={siteConfig.contact.phoneLink}
-                        className="font-bold text-base text-[#702C35] hover:underline"
-                      >
-                        {siteConfig.contact.phoneFormatted}
-                      </a>
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={siteConfig.contact.phoneLink}
+                          className="inline-flex min-h-9 items-center font-semibold text-primary hover:underline"
+                        >
+                          {siteConfig.contact.phoneFormatted}
+                        </a>
+                      </dd>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <MessageCircle className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" />
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface-muted text-whatsapp">
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    </span>
                     <div>
-                      <p className="font-semibold text-xs text-[#786B5C] uppercase">
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
                         {dict.contactSection.whatsappLabel}
-                      </p>
-                      <a
-                        href={siteConfig.contact.whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-bold text-base text-[#25D366] hover:underline"
-                      >
-                        +91 98432 33624 (Chat directly)
-                      </a>
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={buildWhatsAppUrl(dict.hero.whatsappMessage)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-9 items-center font-semibold text-whatsapp-dark hover:underline"
+                        >
+                          {siteConfig.contact.phoneFormatted}
+                        </a>
+                      </dd>
                     </div>
                   </div>
-                </div>
+                </dl>
 
-                <div className="mt-8 pt-6 border-t border-[#B89145]/20 flex flex-col gap-3">
-                  <a
+                <div className="mt-7 flex flex-col gap-2.5 border-t border-border pt-6">
+                  <Button
                     href={siteConfig.contact.phoneLink}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#702C35] text-[#FAF6ED] font-semibold text-sm hover:bg-[#521F26] transition-colors"
+                    variant="primary"
+                    size="md"
+                    className="w-full"
+                    icon={<Phone className="h-4 w-4 text-gold-light" />}
                   >
-                    <Phone className="w-4 h-4 text-[#D4AF37]" />
-                    <span>{dict.hero.directCallBtn}</span>
-                  </a>
-                  <a
-                    href={siteConfig.contact.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-[#25D366] text-white font-semibold text-sm hover:bg-[#1EBE5D] transition-colors"
+                    {dict.hero.callNowBtn}
+                  </Button>
+                  <Button
+                    href={buildWhatsAppUrl(dict.hero.whatsappMessage)}
+                    external
+                    variant="whatsapp"
+                    size="md"
+                    className="w-full"
+                    icon={<MessageCircle className="h-4 w-4" />}
                   >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>{dict.servicesSection.enquireBtn}</span>
-                  </a>
+                    {dict.hero.whatsappBtn}
+                  </Button>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive WhatsApp Form */}
+            {/* Enquiry form */}
             <div className="lg:col-span-7">
               <ContactForm locale={locale} dict={dict} />
             </div>

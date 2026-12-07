@@ -2,6 +2,14 @@ import { TranslationDictionary } from "./types";
 
 export const en: TranslationDictionary = {
   locale: "en",
+  a11y: {
+    skipToContent: "Skip to main content",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    languageSelect: "Select language",
+    whatsappChat: "Chat on WhatsApp",
+    callNow: "Call now",
+  },
   meta: {
     siteTitle: "Ravi Sharma Sivachariyar | Sri Nagarathar Sivan Temple, Karaikudi",
     siteDescription: "Official portfolio of Ravi Sharma, Sivachariyar at Sri Nagarathar Sivan Temple in Karaikudi, Tamil Nadu. Providing traditional Vedic ceremonies, Kumbabishekam, Grihapravesam, and Homams.",
@@ -17,6 +25,13 @@ export const en: TranslationDictionary = {
     switchLang: "தமிழ்",
     otherLang: "ta",
     quickCall: "Call Now",
+    servicesShort: "Services",
+    aboutShort: "About",
+    galleryShort: "Gallery",
+    contactShort: "Contact",
+    menu: "Menu",
+    closeMenu: "Close",
+    language: "Language",
   },
   hero: {
     eyebrow: "Sri Nagarathar Sivan Temple",
@@ -29,6 +44,15 @@ export const en: TranslationDictionary = {
     exploreServicesBtn: "Explore Services",
     contactBtn: "Contact Ravi Sharma",
     directCallBtn: "Direct Call",
+    callNowBtn: "Call now",
+    whatsappBtn: "WhatsApp",
+    whatsappMessage: "Vanakkam Sir, I would like to enquire about arranging a Vedic ceremony.",
+    trust: [
+      "Agama-tradition rituals",
+      "Karaikudi & nearby districts",
+      "Quick reply on WhatsApp",
+    ],
+    portraitAlt: "Ravi Sharma Sivachariyar",
   },
   aboutPreview: {
     heading: "About Ravi Sharma",
@@ -52,12 +76,19 @@ export const en: TranslationDictionary = {
         desc: "Active participation in social service and community welfare through the Rotary Club of Karaikudi.",
       },
     ],
+    facts: [
+      { value: "Vedic & Agama", label: "Ritual tradition" },
+      { value: "Karaikudi", label: "Serving from" },
+      { value: "Tamil & English", label: "Languages spoken" },
+    ],
+    photoAlt: "Ravi Sharma Sivachariyar",
   },
   servicesSection: {
     heading: "Religious and Vedic Services",
     subheading: "Authentic Vedic rituals and ceremonies conducted with devotion for temples and homes",
     viewAllBtn: "View All Services",
     enquireBtn: "Enquire on WhatsApp",
+    enquireShort: "Enquire",
     callBtn: "Call Priest",
   },
   communitySection: {
@@ -126,6 +157,8 @@ export const en: TranslationDictionary = {
       locationPlaceholder: "e.g., Karaikudi / Devakottai / Your town",
       details: "Additional Details (Optional)",
       detailsPlaceholder: "Family Nakshatra, timing preferences, or specific ritual requests...",
+      message: "Your Message",
+      messagePlaceholder: "Tell us the ceremony, preferred date, town, or any special requests...",
       submitBtn: "Send Enquiry via WhatsApp",
       submittingBtn: "Preparing Message...",
     },
@@ -136,6 +169,7 @@ export const en: TranslationDictionary = {
       ceremonyRequired: "Please select a ceremony type",
     },
     notice: "Upon clicking submit, WhatsApp will open with your enquiry neatly formatted. No automated message is sent without your confirmation.",
+    directionsBtn: "Open in Google Maps",
   },
   footer: {
     about: "Official portfolio of Ravi Sharma, Sivachariyar at Sri Nagarathar Sivan Temple in Karaikudi, Tamil Nadu. Dedicated to authentic Vedic rituals and social welfare.",
@@ -145,5 +179,8 @@ export const en: TranslationDictionary = {
     templeText: "Sri Nagarathar Sivan Temple, Karaikudi, Tamil Nadu",
     rightsReserved: "All rights reserved",
     noteOnPhotos: "Genuine photographs and verified community activities.",
+    share: "Share",
+    shareCopied: "Link copied",
+    shareAria: "Share this page",
   },
 };

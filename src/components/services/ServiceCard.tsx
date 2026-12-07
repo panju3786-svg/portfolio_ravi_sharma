@@ -1,32 +1,82 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ServiceItem } from "@/content/services";
 import { Locale, TranslationDictionary } from "@/i18n/types";
 import { buildServiceEnquiryUrl } from "@/lib/whatsapp";
-import { siteConfig } from "@/content/site-config";
 import { ImageWithFallback } from "../ui/ImageWithFallback";
 import { Button } from "../ui/Button";
-import { MessageCircle, Phone, Sparkles, CheckCircle2 } from "lucide-react";
+import {
+  MessageCircle,
+  Phone,
+  CheckCircle2,
+  ArrowUpRight,
+  Landmark,
+  Home,
+  Flame,
+  Droplets,
+  HeartHandshake,
+  Users,
+  Sparkles,
+} from "lucide-react";
 
 interface ServiceCardProps {
   service: ServiceItem;
   locale: Locale;
   dict: TranslationDictionary;
+  variant?: "full" | "compact";
 }
+
+const SERVICE_ICONS: Record<string, React.ElementType> = {
+  kumbabishekam: Landmark,
+  grihapravesam: Home,
+  homams: Flame,
+  "special-poojas": Droplets,
+  "marriage-rituals": HeartHandshake,
+  "family-milestones": Users,
+  "temple-festivals": Sparkles,
+};
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
   service,
   locale,
   dict,
+  variant = "full",
 }) => {
   const whatsappUrl = buildServiceEnquiryUrl(service.title[locale], locale);
+  const Icon = SERVICE_ICONS[service.id] ?? Sparkles;
+
+  if (variant === "compact") {
+    return (
+      <article className="card-hover group relative mt-4 flex h-full flex-col rounded-[24px] border border-accent/25 bg-gradient-to-b from-surface to-background p-5 pt-9 shadow-card transition-all duration-200 hover:border-accent/65 hover:shadow-soft sm:rounded-[32px] sm:p-6 sm:pt-10">
+        <span className="card-icon absolute -top-5 left-6 grid h-12 w-12 place-items-center rounded-full border border-accent/40 bg-surface text-primary shadow-card transition-transform duration-300">
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <h3 className="font-serif text-lg font-bold leading-snug text-primary">
+          {service.title[locale]}
+        </h3>
+
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          {service.shortDesc[locale]}
+        </p>
+
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto inline-flex min-h-10 items-center gap-1 pt-4 text-sm font-semibold text-accent-strong transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {dict.servicesSection.enquireShort}
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </article>
+    );
+  }
 
   return (
-    <article className="bg-white rounded-2xl overflow-hidden border border-[#B89145]/30 shadow-md hover:shadow-xl hover:border-[#B89145] transition-all duration-300 flex flex-col group">
-      {/* Top Image area */}
-      <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#EFE3CF]/60">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-all duration-200 hover:border-accent/70 hover:shadow-soft">
+      <div className="relative h-52 w-full overflow-hidden bg-surface-muted sm:h-60">
         <ImageWithFallback
           src={service.image}
           alt={service.title[locale]}
@@ -34,59 +84,54 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
           badgeLabel={service.badge[locale]}
-          showUploadHint={true}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
       </div>
 
-      {/* Card Body */}
-      <div className="p-6 flex-1 flex flex-col justify-between">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div>
-          {/* Title in primary language + secondary language subtitle */}
-          <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#702C35] group-hover:text-[#521F26] transition-colors leading-snug mb-1">
+          <h3 className="font-serif text-xl font-bold leading-snug text-primary">
             {service.title[locale]}
           </h3>
-          <p className="text-xs text-[#B89145] font-semibold mb-3">
+          <p className="mt-1 text-xs font-semibold text-accent-strong">
             {locale === "ta" ? service.title.en : service.title.ta}
           </p>
 
-          {/* Description */}
-          <p className="text-sm text-[#786B5C] leading-relaxed mb-4">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             {service.shortDesc[locale]}
           </p>
 
-          {/* Key Ritual Highlights */}
-          <div className="mb-6 space-y-1.5 pt-3 border-t border-[#B89145]/20">
-            {service.rituals[locale].slice(0, 3).map((ritual, idx) => (
-              <div key={idx} className="flex items-start gap-2 text-xs text-[#342720]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#B89145] shrink-0 mt-0.5" />
+          <ul className="mt-4 space-y-1.5 border-t border-border/80 pt-3">
+            {service.rituals[locale].slice(0, 3).map((ritual) => (
+              <li key={ritual} className="flex items-start gap-2 text-xs text-text">
+                <CheckCircle2
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-strong"
+                  aria-hidden="true"
+                />
                 <span>{ritual}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        {/* Action Buttons */}
-        <div className="pt-4 border-t border-[#B89145]/20 flex flex-col sm:flex-row gap-2.5">
+        <div className="mt-auto flex flex-col gap-2.5 border-t border-border/80 pt-4 sm:flex-row">
           <Button
             href={whatsappUrl}
-            external={true}
+            external
             variant="whatsapp"
             size="sm"
-            className="flex-1 font-semibold text-xs sm:text-sm py-2.5"
-            icon={<MessageCircle className="w-4 h-4" />}
+            className="flex-1 text-xs sm:text-sm"
+            icon={<MessageCircle className="h-4 w-4" />}
           >
             {dict.servicesSection.enquireBtn}
           </Button>
-
           <Button
             href={`/${locale}/contact`}
             variant="secondary"
             size="sm"
-            className="text-xs sm:text-sm py-2.5"
-            icon={<Phone className="w-3.5 h-3.5" />}
+            className="text-xs sm:text-sm"
+            icon={<Phone className="h-3.5 w-3.5" />}
           >
-            {dict.hero.contactBtn}
+            {dict.hero.callNowBtn}
           </Button>
         </div>
       </div>

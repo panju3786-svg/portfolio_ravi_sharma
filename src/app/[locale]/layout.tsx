@@ -5,6 +5,9 @@ import { getDictionary, isValidLocale } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/contact/FloatingWhatsApp";
+import { MobileActionBar } from "@/components/contact/MobileActionBar";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { BackToTop } from "@/components/ui/BackToTop";
 
 export async function generateStaticParams() {
   return [{ locale: "ta" }, { locale: "en" }];
@@ -28,11 +31,21 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
+      <ScrollProgress />
       <Header locale={locale} dict={dict} />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1 animate-page">
+        {children}
+      </main>
       <Footer locale={locale} dict={dict} />
+      <BackToTop label={locale === "ta" ? "மேலே செல்ல" : "Back to top"} />
       <FloatingWhatsApp locale={locale} />
+      <MobileActionBar locale={locale} dict={dict} />
+      {/* Room so the mobile action bar and floating button never cover content */}
+      <div
+        aria-hidden="true"
+        className="h-[calc(4.25rem+env(safe-area-inset-bottom))] md:hidden"
+      />
     </div>
   );
 }

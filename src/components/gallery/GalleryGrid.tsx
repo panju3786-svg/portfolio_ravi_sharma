@@ -13,6 +13,12 @@ interface GalleryGridProps {
   limit?: number;
 }
 
+const ASPECT_CLASSES: Record<string, string> = {
+  portrait: "aspect-[3/4]",
+  landscape: "aspect-[4/3]",
+  square: "aspect-square",
+};
+
 export const GalleryGrid: React.FC<GalleryGridProps> = ({
   locale,
   dict,
@@ -30,9 +36,9 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
 
   return (
     <div>
-      {/* Category Filter Pills (if not limited) */}
+      {/* Category filters */}
       {!limit && (
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
           {galleryCategories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             return (
@@ -40,11 +46,12 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
                 type="button"
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                aria-pressed={isSelected}
+                className={`min-h-10 rounded-full border px-4 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
                   isSelected
-                    ? "bg-[#702C35] text-[#FAF6ED] shadow-md border border-[#B89145]"
-                    : "bg-[#EFE3CF]/70 text-[#786B5C] hover:bg-[#EFE3CF] hover:text-[#702C35] border border-transparent"
-                }`}
+                    ? "border-primary bg-primary text-background shadow-sm"
+                    : "border-border bg-surface text-muted hover:border-accent/70 hover:text-primary"
+                } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
               >
                 {cat.label[locale]}
               </button>
@@ -53,47 +60,46 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
         </div>
       )}
 
-      {/* Grid of Photo Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Photo grid */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {displayedItems.map((item, idx) => (
-          <div
+          <button
             key={item.id}
+            type="button"
             onClick={() => setLightboxIndex(idx)}
-            className="group relative rounded-2xl overflow-hidden border border-[#B89145]/30 shadow-md bg-white cursor-pointer hover:shadow-xl hover:border-[#B89145] transition-all duration-300 flex flex-col"
+            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-accent/25 bg-surface text-left shadow-card transition-all duration-200 hover:border-accent/65 hover:shadow-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            aria-label={`${item.title[locale]} — ${item.location[locale]}`}
           >
-            <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#EFE3CF]/40">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">
               <ImageWithFallback
                 src={item.src}
                 alt={item.alt[locale]}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                showUploadHint={true}
+                loading="lazy"
+                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
 
-              {/* Hover Overlay with expand icon */}
-              <div className="absolute inset-0 bg-[#702C35]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <span className="p-3 rounded-full bg-white/20 backdrop-blur-xs text-[#FAF6ED] border border-[#B89145]">
-                  <Maximize2 className="w-5 h-5 text-[#D4AF37]" />
+              <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-primary/55 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-gold-light/60 bg-primary-dark/60 text-gold-light backdrop-blur-sm">
+                  <Maximize2 className="h-4 w-4" aria-hidden="true" />
                 </span>
-              </div>
+              </span>
             </div>
 
-            {/* Card Caption */}
-            <div className="p-4 bg-white flex flex-col justify-between">
-              <h4 className="font-serif font-bold text-base text-[#702C35] group-hover:text-[#521F26] transition-colors leading-snug">
+            <div className="flex flex-1 flex-col p-4">
+              <h4 className="font-serif text-base font-bold leading-snug text-primary">
                 {item.title[locale]}
               </h4>
-              <p className="text-xs text-[#786B5C] flex items-center gap-1 mt-1">
-                <MapPin className="w-3 h-3 text-[#B89145]" />
+              <p className="mt-1 flex items-center gap-1 text-xs text-muted">
+                <MapPin className="h-3 w-3 text-accent-strong" aria-hidden="true" />
                 <span>{item.location[locale]}</span>
               </p>
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
-      {/* Lightbox modal */}
       <GalleryLightbox
         items={displayedItems}
         currentIndex={lightboxIndex}
